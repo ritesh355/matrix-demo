@@ -1,20 +1,18 @@
-name: Matrix Test CI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+name: Node.js CI
+
+on: [push]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [14.x, 16.x, 18.x]
-    name: Node.js ${{ matrix.node-version }} test
+        node-version: [18, 20, 22]
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v4
@@ -26,4 +24,3 @@ jobs:
 
       - name: Run tests
         run: npm test
-
